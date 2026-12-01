@@ -1,4 +1,5 @@
 /*Pot 4 controls on/off. It also controls tones or direct mapping between resistance and frequency. 
+Test to see how the ide and git work together.
 */
 #include <Tone.h>
 
