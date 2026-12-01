@@ -20,6 +20,8 @@ NOTE_C6, NOTE_CS6, NOTE_D6, NOTE_DS6, NOTE_E6, NOTE_F6, NOTE_FS6, NOTE_G6, NOTE_
 NOTE_C7, NOTE_CS7, NOTE_D7, NOTE_DS7, NOTE_E7, NOTE_F7, NOTE_FS7, NOTE_G7, NOTE_GS7, NOTE_A7, NOTE_AS7, NOTE_B7
 };
 
+int program = 1; //1=C-major scale, 2=Variable pitch.
+
 void setup() {
   // put your setup code here, to run once:
   tone1.begin(12);
@@ -29,6 +31,7 @@ void setup() {
  // tone2.play(NOTE_D4);
   //tone3.play(NOTE_A4,5);  
   Serial.begin(9600);
+ 
 }
 
 void loop() {
@@ -45,26 +48,28 @@ void loop() {
   int pitch3 = map(potReading3, 0, 1023, 120, 1500);
   int pitch4 = map(potReading4, 0, 1023, 120, 1500);
 
-  bool off=false;
-  
+Serial.println("Program: ");
+Serial.println(program);
+  if(program==1)
+  {
     if(pitch1<200)
     {
-      Serial.println("pitch 1 is below 200");
+     // Serial.println("pitch 1 is below 200");
       tone1.stop();
     }
     else if(pitch1 > 200 && pitch1 < 300)
     {
-        Serial.println("C4");
+       // Serial.println("C4");
         tone1.play(NOTE_C4);
     }
     else if(pitch1 > 300 && pitch1 < 400)
     {
-      Serial.println("D4");
+     // Serial.println("D4");
     tone1.play(NOTE_D4);
     }
     else if(pitch1 > 400 && pitch1 < 500)
     {
-      Serial.println("E4");
+     // Serial.println("E4");
     tone1.play(NOTE_E4);
     }
         else if(pitch1 > 500 && pitch1 < 600)
@@ -95,7 +100,7 @@ void loop() {
     //
     if(pitch2<200)
     {
-      Serial.println("pitch 1 is below 200");
+      //Serial.println("pitch 1 is below 200");
       tone2.stop();
     }
     else if(pitch2 > 200 && pitch2 < 300)
@@ -141,7 +146,7 @@ void loop() {
     //
 if(pitch3<200)
     {
-      Serial.println("pitch 1 is below 200");
+      //Serial.println("pitch 1 is below 200");
       tone3.stop();
     }
     else if(pitch3 > 200 && pitch3 < 300)
@@ -184,23 +189,51 @@ if(pitch3<200)
       Serial.println("C5");
     tone3.play(NOTE_C5);
     }
+  }
+  
+  if(program==2)
+  {
+    if(pitch1<200)
+    {
+      Serial.println("pitch 1 is below 200");
+      tone1.stop();
+    }
+    else 
+    {
+        tone1.play(pitch1);
+    }
+    if(pitch2<200)
+    {
+      Serial.println("pitch 2 is below 200");
+      tone2.stop();
+    }
+    else 
+    {
+        tone2.play(int(pitch2/2));//dividing pitch by 2 puts it an octave down. The more powerful speaker is on tone 2, so setting it to act as a base.
+    }
+    if(pitch3<200)
+    {
+      Serial.println("pitch 3 is below 200");
+      tone3.stop();
+    }
+    else 
+    {
+        tone3.play(pitch3);
+    }
+  }
   //
   if(pitch4<500)
   {
 
-    Serial.println("pitch 4 is below 500 - tones on knobs.");
+   // Serial.println("pitch 4 is below 500 - tones on knobs.");
+    program=1;
   }
   else if(pitch4 > 500)
   {
-    Serial.println("pitch 4 is above 500.");
-
+    Serial.println("pitch 4 is above 500 - variable frequency on knobs.");
+    program=2;
   //tone3.play(NOTE_B3);
   }
-  else 
-  {
-      Serial.println("This shouldn't be reachable.");
-      
-    //tone3.play(NOTE_C4);
-  }
+
   //tone3.play(440);
 }
